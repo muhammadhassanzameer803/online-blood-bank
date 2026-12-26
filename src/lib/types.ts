@@ -1,0 +1,11 @@
+export type User = { id: number; name: string; email: string; bloodGroup: string; phone: string; city: string; lat: number; lng: number; available: boolean; lastDonation: string | null; nextDonation: string | null; canDonate: boolean; createdAt: string };
+export type Donor = { id: number; name: string; bloodGroup: string; city: string; lat: number; lng: number; km: number; donations: number; canDonate?: boolean; createdAt?: string };
+export type OfferStatus = 'Pending' | 'Accepted' | 'Declined' | 'Withdrawn' | 'Donated';
+export type RequestCard = { id: number; bloodGroup: string; units: number; unitsGiven: number; hospital: string; city: string; lat: number; lng: number; urgency: 'Critical' | 'Urgent' | 'Planned'; neededBy: string; createdAt: string; km?: number; compatible?: boolean; myOffer?: OfferStatus | null; patientName?: string; status?: string; expired?: boolean; newOffers?: number; accepted?: number };
+export type Offer = { id: number; donorId: number; origin: 'donor' | 'invite'; status: OfferStatus; units: number | null; donatedOn: string | null; createdAt: string; name: string; bloodGroup: string; city: string; phone: string | null; km: number };
+export type RequestDetail = Omit<RequestCard, 'myOffer'> & { own: boolean; ownerId: number; exactPlace: boolean; note: string | null; status: string; expired: boolean; compatible: boolean; canDonate: boolean; ownerName: string; ownerPhone: string | null; myOffer: { id: number; origin: 'donor' | 'invite'; status: OfferStatus } | null; offers: Offer[] };
+export type Chat = { id: number; status: OfferStatus; requestId: number; hospital: string; bloodGroup: string; own: boolean; personId: number; name: string; lastMessage: string | null; lastAt: string; unread: number };
+export type Message = { id: number; mine: boolean; body: string; isRead: boolean; createdAt: string };
+export type HospitalPlace = { id: string; name: string; kind: 'hospital' | 'bank'; lat: number; lng: number; phone: string | null };
+export type Donation = { id: number; requestId: number; hospital: string; city: string; bloodGroup: string; units: number; donatedOn: string; name: string };
+export type Notice = { id: number; title: string; body: string; link: string; isRead: boolean; createdAt: string };
